@@ -3,15 +3,15 @@ html,body,#root{height:100%}
 body{font-family:"Noto Sans","Noto Sans Arabic",system-ui,sans-serif;background:#0D0B18}
 .shell{height:100%;display:flex;flex-direction:column;color:#fff}
 .top{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#17142A;border-bottom:1px solid #2A2644;flex-wrap:wrap}
-.top .ttl{font-weight:700;font-size:14px;margin-inline-end:auto;opacity:.9}
-.chip{height:36px;padding:0 14px;border-radius:10px;border:1px solid #3A3560;background:#221E3B;color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}
+.top .ttl{font-weight:700;font-size:14px;margin-inline-end:auto;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.chip{height:36px;padding:0 14px;border-radius:10px;border:1px solid #3A3560;background:#221E3B;color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .chip.p{background:#5B34D6;border-color:#5B34D6}
 .chip:disabled{opacity:.4;cursor:default}
-.seg{display:flex;border:1px solid #3A3560;border-radius:10px;overflow:hidden}
+.seg{display:flex;border:1px solid #3A3560;border-radius:10px;overflow:hidden;margin-inline-start:auto}
 .seg button{height:34px;padding:0 12px;background:#221E3B;color:#fff;border:0;font-weight:700;cursor:pointer}
 .seg button.on{background:#FF6B3D}
-.view{flex:1;min-height:0;overflow:auto;background:#ECE9F6;direction:ltr}
-.sc{transform-origin:top left}
+.view{flex:1;min-height:0;overflow:auto;background:#ECE9F6;direction:ltr;-webkit-overflow-scrolling:touch}
+.sc{width:100%}
 .sheet{position:fixed;inset:0;background:rgba(10,8,20,.7);display:flex;justify-content:center;align-items:flex-start;padding:40px 16px;overflow:auto;z-index:20}
 .sbd{background:#17142A;border-radius:16px;padding:20px;width:min(760px,100%)}
 .sbd h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9C95C8;margin:14px 0 6px}
@@ -19,3 +19,12 @@ body{font-family:"Noto Sans","Noto Sans Arabic",system-ui,sans-serif;background:
 .sbd li button{width:100%;text-align:start;padding:10px 12px;border-radius:10px;border:1px solid #2F2A52;background:#1F1B38;color:#fff;cursor:pointer;display:flex;gap:10px;font-size:14px}
 .sbd li button.on{border-color:#FF6B3D}
 .sbd .n{opacity:.55;font-size:12px}
+@media(max-width:640px){
+  .top{padding:8px 10px;gap:8px}
+  .top .ttl{display:none}
+  .chip{height:34px;padding:0 11px;font-size:12.5px}
+  .seg{margin-inline-start:0}
+  .sbd ul{grid-template-columns:1fr}
+  .sheet{padding:16px 10px}
+  .sbd{padding:16px}
+}
