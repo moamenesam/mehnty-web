@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { SCREENS, STAGES } from './data';
 
-const W = 1440;
 const BY: Record<string, (typeof SCREENS)[number]> = Object.fromEntries(SCREENS.map((s) => [s.id, s]));
 const T = {
   en: { back: 'Back', all: 'All pages', close: 'Close', title: 'Mehnty Web, design walkthrough' },
@@ -21,10 +20,7 @@ export function App() {
   const [id, setId] = useState('W01');
   const [stack, setStack] = useState<string[]>([]);
   const [open, setOpen] = useState(false);
-  const [scale, setScale] = useState(1);
   const viewRef = useRef<HTMLDivElement>(null);
-  const [h, setH] = useState(900);
-  const innerRef = useRef<HTMLDivElement>(null);
   const rtl = lang === 'ar';
   const t = T[lang];
   const s = BY[id] || SCREENS[0];
@@ -33,7 +29,6 @@ export function App() {
     if (!BY[to] || to === id) return;
     setStack((x) => [...x, id]);
     setId(to);
-    if (viewRef.current) viewRef.current.scrollTop = 0;
   }, [id]);
   const back = () => {
     setStack((x) => {
@@ -48,19 +43,9 @@ export function App() {
   };
 
   useEffect(() => {
-    const el = viewRef.current;
-    if (!el) return;
-    const m = () => setScale(Math.min(1, el.clientWidth / W));
-    m();
-    const ro = new ResizeObserver(m);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  useEffect(() => {
-    const el = innerRef.current;
-    if (!el) return;
-    setH(el.scrollHeight);
-  }, [id, lang, scale]);
+    if (viewRef.current) viewRef.current.scrollTop = 0;
+    setOpen(false);
+  }, [id, lang]);
 
   const onClick = (e: React.MouseEvent) => {
     const a = (e.target as HTMLElement).closest('[data-go]') as HTMLElement | null;
@@ -78,11 +63,9 @@ export function App() {
       </div>
     </div>
     <div className="view" ref={viewRef}>
-      <div style={{ width: W * scale, height: h * scale, overflow: 'hidden' }}>
-        <div className="sc" ref={innerRef} style={{ width: W, transform: `scale(${scale})` }} onClick={onClick}>
-          <style>{rtl ? s.cssAr : s.cssEn}</style>
-          <div dangerouslySetInnerHTML={{ __html: rtl ? s.ar : s.en }} />
-        </div>
+      <div className="sc" onClick={onClick}>
+        <style>{rtl ? s.cssAr : s.cssEn}</style>
+        <div dangerouslySetInnerHTML={{ __html: rtl ? s.ar : s.en }} />
       </div>
     </div>
     {open && <div className="sheet" onClick={() => setOpen(false)}>
